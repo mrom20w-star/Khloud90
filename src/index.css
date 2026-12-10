@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  --font-cairo: "Cairo", system-ui, -apple-system, sans-serif;
+  --font-mono: "Share Tech Mono", ui-monospace, monospace;
+  --font-cyber: "Chakra Petch", "Cairo", sans-serif;
+}
+
+body {
+  font-family: var(--font-cairo);
+  background-color: #04070e;
+  color: #ffffff;
+}
+
+.font-cyber {
+  font-family: var(--font-cyber);
+}
+
+.font-mono-cyber {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.shadow-neon-dual {
+  box-shadow:
+    0 0 22px rgba(16, 185, 129, 0.38),
+    0 0 42px rgba(14, 165, 233, 0.25);
+}
+
+.text-glow-dual {
+  text-shadow:
+    0 0 16px rgba(52, 211, 153, 0.7),
+    0 0 28px rgba(56, 189, 248, 0.45);
+}
+
+@keyframes radar-sweep-slow {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-radar-slow {
+  animation: radar-sweep-slow 12s linear infinite;
+}
+
+@keyframes pulse-subtle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.88;
+    transform: scale(1.02);
+  }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2.5s ease-in-out infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-radar-slow,
+  .animate-pulse-subtle {
+    animation: none !important;
+  }
+}

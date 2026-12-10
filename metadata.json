@@ -1,0 +1,6 @@
+{
+  "name": "Khloud bet VIP",
+  "description": "منصة Khloud bet لتوقعات وإشارات لعبة Crash المباشرة المتزامنة مع AzimutBet.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
