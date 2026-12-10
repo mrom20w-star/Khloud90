@@ -2,7 +2,7 @@ export type ViewState =
   | 'platform_select'
   | 'activation_flow'
   | 'games_hub'
-  | 'game_crash';
+  | 'game_apple';
 
 export interface Platform {
   id: string;
@@ -18,23 +18,10 @@ export interface Platform {
   promoCode: string;
 }
 
-export type CrashPhase = 'waiting' | 'flight' | 'crashed';
-
-export interface CrashLiveState {
-  roundNumber: number;
-  phase: CrashPhase;
-  roundStartedAt?: number;
-  flightStartedAt?: number;
-  updatedAt?: number;
+export interface AppleRow {
+  mult: string;
+  row: number;
+  label: string;
 }
 
-export interface LockedCrashPrediction {
-  roundNumber: number;
-  crashPoint: number;
-  updatedAt: number;
-}
-
-export interface ObservedCrashRound {
-  roundNumber: number;
-  crashPoint: number;
-}
+export type AppleM11Predictions = Record<string, Record<string, string>>;

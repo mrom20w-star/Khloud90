@@ -334,7 +334,7 @@ export const ActivationFlowView: React.FC<ActivationFlowViewProps> = ({
                   <span className="font-bold">
                     {verifyStep === 1 && 'التحقق من معرف الحساب (ID)...'}
                     {verifyStep === 2 && `المزامنة مع سيرفر Khloud bet و ${platform.name}...`}
-                    {verifyStep === 3 && 'فتح لعبة Crash بنجاح...'}
+                    {verifyStep === 3 && 'فتح لعبة التفاحة بنجاح...'}
                   </span>
                 </div>
                 <div className="w-full bg-zinc-800 h-1.5 rounded-full overflow-hidden">

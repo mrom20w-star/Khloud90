@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   Cpu,
   LogOut,
-  Plane,
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
@@ -17,7 +16,7 @@ import { BrandLogo } from './BrandLogo';
 interface GamesHubViewProps {
   platform: Platform;
   userId: string;
-  onSelectGame: (gameId: 'crash') => void;
+  onSelectGame: (gameId: 'apple') => void;
   onBack: () => void;
   onResetAccount: () => void;
 }
@@ -87,10 +86,10 @@ export const GamesHubView: React.FC<GamesHubViewProps> = ({
 
       <div className="text-center space-y-1.5">
         <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-          لعبة Crash المعتمدة
+          لعبة التفاحة المعتمدة
         </h1>
         <p className="text-xs text-zinc-400 leading-relaxed">
-          افتح توقعات Crash المباشرة المتزامنة لحظياً مع سيرفر {platform.name} بدقة {platform.accuracy}
+          افتح توقعات خوارزمية Khloud bet المباشرة لمنصة {platform.name} بدقة {platform.accuracy}
         </p>
       </div>
 
@@ -99,51 +98,51 @@ export const GamesHubView: React.FC<GamesHubViewProps> = ({
           type="button"
           onClick={() => {
             soundEngine.playSuccess();
-            onSelectGame('crash');
+            onSelectGame('apple');
           }}
           className="w-full text-start group relative rounded-2xl border-2 border-emerald-400/45 bg-[#070b14]/90 hover:border-sky-400 hover:bg-[#0a1220] p-4 transition-all duration-200 cursor-pointer overflow-hidden shadow-lg hover:shadow-neon-dual active:scale-[0.98]"
         >
           <div className="absolute top-0 right-0 bg-gradient-to-r from-emerald-400 to-sky-400 text-[#04070e] text-[9px] font-black px-2.5 py-0.5 rounded-bl-xl flex items-center gap-1 shadow-md">
             <Sparkles className="w-3 h-3 text-[#04070e]" />
-            <span>ربط تلقائي مباشر</span>
+            <span>الأكثر ربحاً</span>
           </div>
 
           <div className="flex items-start gap-3.5">
             <div className="w-16 h-16 rounded-xl overflow-hidden border border-sky-400/45 bg-[#050912] shrink-0 relative group-hover:border-emerald-400 transition-colors p-1 flex items-center justify-center">
               {!imgFailed ? (
                 <img
-                  src={ASSETS.crashIcon}
-                  alt="Crash"
+                  src={ASSETS.appleGood}
+                  alt="Apple of Fortune"
                   referrerPolicy="no-referrer"
                   onError={() => setImgFailed(true)}
                   className="w-full h-full object-contain rounded-lg group-hover:scale-105 transition-transform duration-300"
                 />
               ) : (
-                <Plane className="w-7 h-7 text-sky-400" />
+                <Sparkles className="w-7 h-7 text-emerald-400" />
               )}
             </div>
 
             <div className="flex flex-col flex-1 min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
                 <h3 className="text-base font-black text-white group-hover:text-emerald-300 transition-colors">
-                  Crash Predictor
+                  Apple of Fortune
                 </h3>
-                <span className="text-[11px] text-zinc-400 font-bold">(الطيارة المباشرة)</span>
+                <span className="text-[11px] text-zinc-400 font-bold">(تفاحة الحظ)</span>
               </div>
               <p className="text-[11px] text-zinc-400 mt-1 line-clamp-2 leading-relaxed">
-                مزامنة لحظية مع قاعدة البيانات لعرض نقطة الانفجار المؤكدة قبل الإقلاع مباشرة
+                توقعات الصفوف الآمنة المتزامنة مع Firebase بدقة خوارزمية {platform.accuracy}
               </p>
 
               <div className="flex items-center justify-between mt-3 pt-2.5 border-t border-white/5 gap-2">
                 <span className="text-[11px] font-bold text-zinc-400 flex items-center gap-1.5">
                   <Cpu className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                  <span>دقة المزامنة:</span>
+                  <span>دقة الخوارزمية:</span>
                   <strong className="text-sky-300 font-mono-cyber font-black">
                     {platform.accuracy}
                   </strong>
                 </span>
                 <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-300 group-hover:text-sky-300 transition-colors whitespace-nowrap shrink-0">
-                  <span>فتح توقعات Crash</span>
+                  <span>فتح التوقعات</span>
                   <ArrowRight className="w-4 h-4 rtl:rotate-180" />
                 </span>
               </div>

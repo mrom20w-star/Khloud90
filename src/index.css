@@ -61,6 +61,21 @@ body {
   animation: pulse-subtle 2.5s ease-in-out infinite;
 }
 
+@keyframes zoom-in-cell {
+  0% {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-cell-reveal {
+  animation: zoom-in-cell 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -72,7 +87,8 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .animate-radar-slow,
-  .animate-pulse-subtle {
+  .animate-pulse-subtle,
+  .animate-cell-reveal {
     animation: none !important;
   }
 }

@@ -7,7 +7,7 @@ import { TopHeader } from './components/TopHeader';
 import { PlatformSelectView } from './components/PlatformSelectView';
 import { ActivationFlowView } from './components/ActivationFlowView';
 import { GamesHubView } from './components/GamesHubView';
-import { CrashGameView } from './components/CrashGameView';
+import { AppleGameView } from './components/AppleGameView';
 import { DepositAlertModal, DisclaimerModal } from './components/Modals';
 
 const USER_ID_KEY = 'khloud_bet_user_id';
@@ -126,8 +126,8 @@ export default function App() {
                 setView('activation_flow');
                 return;
               }
-              if (gameId === 'crash') {
-                setView('game_crash');
+              if (gameId === 'apple') {
+                setView('game_apple');
               }
             }}
             onBack={() => setView('platform_select')}
@@ -135,8 +135,8 @@ export default function App() {
           />
         )}
 
-        {view === 'game_crash' && (
-          <CrashGameView
+        {view === 'game_apple' && (
+          <AppleGameView
             platform={selectedPlatform}
             userId={userId}
             onlineCount={onlineCount}
